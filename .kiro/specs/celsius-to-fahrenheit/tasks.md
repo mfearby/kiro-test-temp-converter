@@ -6,7 +6,7 @@ Implement a single-file Python CLI script (`converter.py`) with a pure conversio
 
 ## Tasks
 
-- [ ] 1. Create `converter.py` with the core conversion function and validation layer
+- [x] 1. Create `converter.py` with the core conversion function and validation layer
   - Implement `celsius_to_fahrenheit(celsius: float) -> float` using `round((celsius * 9 / 5) + 32, 2)`
   - Implement `validate_input(args: list[str]) -> float` checking argument count, numeric type, and `>= -273.15`
   - Implement `main()` entry point wiring validation → conversion → stdout output in format `{input}°C = {output}°F`
