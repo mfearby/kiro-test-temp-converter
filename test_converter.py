@@ -55,3 +55,63 @@ def test_output_format(capsys):
         main()
     out = capsys.readouterr().out.strip()
     assert out == "100°C = 212.0°F"
+
+
+# Task 3 — Property-based tests (Hypothesis)
+
+from hypothesis import given, settings
+import hypothesis.strategies as st
+
+
+def is_valid_float(s):
+    try:
+        float(s)
+        return True
+    except (ValueError, TypeError):
+        return False
+
+
+# Feature: celsius-to-fahrenheit, Property 1: formula and rounding correctness
+# Validates: Requirements 1.1, 1.2
+@given(st.floats(min_value=-273.15, max_value=1e6, allow_nan=False, allow_infinity=False))
+@settings(max_examples=100)
+def test_formula_and_rounding(c):
+    result = celsius_to_fahrenheit(c)
+    assert result == round((c * 9 / 5) + 32, 2)
+
+
+# Feature: celsius-to-fahrenheit, Property 3: non-numeric input is rejected
+# Validates: Requirements 3.1
+@given(st.text().filter(lambda s: not is_valid_float(s)))
+@settings(max_examples=100)
+def test_non_numeric_rejected(s):
+    with pytest.raises(ValueError):
+        validate_input([s])
+
+
+# Feature: celsius-to-fahrenheit, Property 4: too many arguments are rejected
+# Validates: Requirements 2.3, 3.2
+@given(st.lists(st.text(), min_size=2))
+@settings(max_examples=100)
+def test_wrong_arg_count_rejected(args):
+    with pytest.raises(ValueError):
+        validate_input(args)
+
+
+# Feature: celsius-to-fahrenheit, Property 5: below-absolute-zero input is rejected
+# Validates: Requirements 3.3
+@given(st.floats(max_value=-273.16, allow_nan=False, allow_infinity=False))
+@settings(max_examples=100)
+def test_below_absolute_zero_rejected(c):
+    with pytest.raises(ValueError):
+        validate_input([str(c)])
+
+
+# Feature: celsius-to-fahrenheit, Property 6: celsius→fahrenheit→celsius round-trip
+# Validates: Requirements 4.1, 4.2
+@given(st.floats(min_value=-273.15, max_value=1e6, allow_nan=False, allow_infinity=False))
+@settings(max_examples=100)
+def test_round_trip(c):
+    f = celsius_to_fahrenheit(c)
+    c_back = (f - 32) * 5 / 9
+    assert abs(c_back - c) <= 0.01

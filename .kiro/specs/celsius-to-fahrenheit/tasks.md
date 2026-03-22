@@ -31,7 +31,7 @@ Implement a single-file Python CLI script (`converter.py`) with a pure conversio
     - Capture stdout for a valid input and assert it matches `{input}°C = {output}°F`
     - _Requirements: 2.2_
 
-- [ ] 3. Write property-based tests using Hypothesis
+- [x] 3. Write property-based tests using Hypothesis
   - [ ]* 3.1 Write property test for formula and rounding correctness
     - **Property 1: Formula and rounding correctness**
     - **Validates: Requirements 1.1, 1.2**
@@ -58,7 +58,7 @@ Implement a single-file Python CLI script (`converter.py`) with a pure conversio
     - Use `@given(st.floats(min_value=-273.15, max_value=1e6, allow_nan=False, allow_infinity=False))`
     - Assert `abs((fahrenheit - 32) * 5 / 9 - celsius) <= 0.01`
 
-- [ ] 4. Checkpoint - Ensure all tests pass
+- [x] 4. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
