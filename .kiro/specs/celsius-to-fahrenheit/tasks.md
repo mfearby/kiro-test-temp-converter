@@ -13,21 +13,21 @@ Implement a single-file Python CLI script (`converter.py`) with a pure conversio
   - Handle all errors by writing to `stderr` and exiting with code `1`
   - _Requirements: 1.1, 1.2, 2.1, 2.2, 2.3, 3.1, 3.2, 3.3_
 
-- [ ] 2. Write unit tests in `test_converter.py`
-  - [ ] 2.1 Write unit tests for `celsius_to_fahrenheit`
+- [x] 2. Write unit tests in `test_converter.py`
+  - [x] 2.1 Write unit tests for `celsius_to_fahrenheit`
     - `celsius_to_fahrenheit(0)` → `32.0` (Requirement 1.3)
     - `celsius_to_fahrenheit(100)` → `212.0` (Requirement 1.4)
     - `celsius_to_fahrenheit(-40)` → `-40.0` (Requirement 1.5)
     - _Requirements: 1.3, 1.4, 1.5_
 
-  - [ ] 2.2 Write unit tests for CLI error paths
+  - [x] 2.2 Write unit tests for CLI error paths
     - No args → exits 1, message on stderr (Requirement 2.3)
     - Two args → exits 1 (Requirement 3.2)
     - Non-numeric arg `"abc"` → exits 1, message on stderr (Requirement 3.1)
     - Value `-300` → exits 1, absolute-zero message on stderr (Requirement 3.3)
     - _Requirements: 2.3, 3.1, 3.2, 3.3_
 
-  - [ ] 2.3 Write unit test for output format
+  - [x] 2.3 Write unit test for output format
     - Capture stdout for a valid input and assert it matches `{input}°C = {output}°F`
     - _Requirements: 2.2_
 
