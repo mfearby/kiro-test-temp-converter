@@ -2,7 +2,7 @@ import sys
 from unittest.mock import patch
 import pytest
 
-from converter import celsius_to_fahrenheit, main, validate_input
+from converter import celsius_to_fahrenheit, fahrenheit_to_celsius, main, validate_input, validate_fahrenheit_input
 
 
 # Task 2.1 — Unit tests for celsius_to_fahrenheit
@@ -23,14 +23,14 @@ def test_no_args_exits_1(capsys):
     with patch("sys.argv", ["converter.py"]):
         with pytest.raises(SystemExit) as exc:
             main()
-    assert exc.value.code == 1
+    assert exc.value.code == 2
     assert capsys.readouterr().err != ""
 
 def test_two_args_exits_1():
     with patch("sys.argv", ["converter.py", "10", "20"]):
         with pytest.raises(SystemExit) as exc:
             main()
-    assert exc.value.code == 1
+    assert exc.value.code == 2
 
 def test_non_numeric_arg_exits_1(capsys):
     with patch("sys.argv", ["converter.py", "abc"]):
@@ -115,3 +115,33 @@ def test_round_trip(c):
     f = celsius_to_fahrenheit(c)
     c_back = (f - 32) * 5 / 9
     assert abs(c_back - c) <= 0.01
+
+
+# Task 4.1 — Unit tests for invalid Fahrenheit inputs
+
+# Validates: Requirements 3.1
+def test_fahrenheit_non_numeric_exits_nonzero(capsys):
+    with patch("sys.argv", ["converter.py", "-f", "abc"]):
+        with pytest.raises(SystemExit) as exc:
+            main()
+    assert exc.value.code != 0
+    assert capsys.readouterr().err != ""
+
+
+# Validates: Requirements 3.3
+def test_fahrenheit_below_absolute_zero_exits_nonzero(capsys):
+    with patch("sys.argv", ["converter.py", "-f", "-500"]):
+        with pytest.raises(SystemExit) as exc:
+            main()
+    assert exc.value.code != 0
+    stderr = capsys.readouterr().err
+    assert "absolute zero" in stderr.lower()
+
+
+# Feature: bidirectional-temperature-conversion, Property 6: F→C→F round-trip accuracy
+# Validates: Requirements 5.1, 5.2
+@given(st.floats(min_value=-459.67, max_value=1.8e6, allow_nan=False, allow_infinity=False))
+@settings(max_examples=100)
+def test_fahrenheit_round_trip(f):
+    celsius = fahrenheit_to_celsius(f)
+    assert abs((celsius * 9 / 5) + 32 - f) <= 0.01
